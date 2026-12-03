@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Privacy Consent Kit
  * Description:       Genera privacy policy, cookie policy e banner dei cookie (Consent Mode v2, blocco preventivo) dai servizi realmente usati dal sito.
- * Version:           0.3.0
+ * Version:           0.3.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Federico Toldo
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PCK_VERSION', '0.3.0' );
+define( 'PCK_VERSION', '0.3.1' );
 define( 'PCK_FILE', __FILE__ );
 define( 'PCK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PCK_URL', plugin_dir_url( __FILE__ ) );

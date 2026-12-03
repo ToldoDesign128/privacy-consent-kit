@@ -1,7 +1,7 @@
 === Privacy Consent Kit ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPLv2 or later
 
 Genera privacy policy, cookie policy e banner dei cookie dai servizi realmente usati dal sito.
@@ -46,6 +46,10 @@ Da release GitHub del repository indicato in "Update URI". Ogni tag v* crea la r
 (.github/workflows/release.yml). Repository privato: define( 'PCK_GITHUB_TOKEN', '…' ) in wp-config.php.
 
 == Changelog ==
+= 0.3.1 =
+Correzioni: niente doppio punto quando un valore finisce già con un punto (es. "S.r.l.s."); i commenti risultano attivi
+solo se un tipo di contenuto pubblico li supporta e il tema non li chiude con comments_open; "Sede legale:" nelle policy
+e nei termini, senza ripetere un "Sede…" scritto all'inizio del campo.
 = 0.3.0 =
 Registro dei consensi, Termini e condizioni / Note legali, aggiornamenti automatici da GitHub.
 = 0.2.0 =

@@ -24,6 +24,24 @@ class PCK_Scanner {
 		wp_clear_scheduled_hook( self::CRON );
 	}
 
+	/**
+	 * Commenti attivi solo se sono aperti di default, almeno un tipo di contenuto pubblico li supporta
+	 * e nessun filtro (per esempio del tema) li chiude con comments_open.
+	 */
+	private static function comments_enabled() {
+		if ( 'open' !== get_option( 'default_comment_status' ) ) {
+			return false;
+		}
+		$supported = false;
+		foreach ( get_post_types( array( 'public' => true ) ) as $type ) {
+			if ( post_type_supports( $type, 'comments' ) ) {
+				$supported = true;
+				break;
+			}
+		}
+		return $supported && (bool) apply_filters( 'comments_open', true, 0 );
+	}
+
 	/** Segnali aggiuntivi, oltre alle regole di blocco del catalogo. */
 	private static function signals() {
 		return apply_filters( 'pck_scan_signals', array(
@@ -86,7 +104,7 @@ class PCK_Scanner {
 				$add( $id, 'plugin attivo' );
 			}
 		}
-		if ( 'open' === get_option( 'default_comment_status' ) ) {
+		if ( self::comments_enabled() ) {
 			$add( 'comments', 'commenti aperti' );
 		}
 

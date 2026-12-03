@@ -21,7 +21,7 @@ class PCK_Terms {
 	private static function identity( $s ) {
 		$o = $s['owner'];
 		$h = '<p><strong>' . PCK_Policies::owner_name( $s ) . '</strong><br>';
-		$h .= 'Sede: ' . PCK_Policies::v( $o['address'], 'indirizzo della sede' ) . '<br>';
+		$h .= 'Sede legale: ' . PCK_Policies::v( PCK_Policies::address( $o['address'] ), 'indirizzo della sede' ) . '<br>';
 		$h .= 'P.IVA / C.F.: ' . PCK_Policies::v( $o['vat'], 'P.IVA o codice fiscale' );
 		if ( $o['registry'] ) {
 			$h .= '<br>' . esc_html( $o['registry'] );
@@ -130,7 +130,7 @@ class PCK_Terms {
 		$sec['sales-warranty'] = array( 'Garanzia legale di conformità', '<p>Come consumatore hai diritto alla garanzia legale di conformità prevista dagli artt. 128 e seguenti del Codice del Consumo: rispondiamo dei difetti di conformità che si manifestano entro <strong>2 anni dalla consegna</strong>. In caso di difetto puoi chiedere la riparazione o la sostituzione del prodotto senza spese e, nei casi previsti dalla legge, una riduzione del prezzo o la risoluzione del contratto. Per far valere la garanzia scrivi a ' . $email . ' indicando il numero d\'ordine e il difetto riscontrato. L\'eventuale garanzia commerciale del produttore si aggiunge alla garanzia legale e non la sostituisce.</p>' );
 
 		$adr = trim( $t['adr'] )
-			? ' Per risolvere le controversie in via extragiudiziale aderiamo a: ' . esc_html( $t['adr'] ) . '.'
+			? ' Per risolvere le controversie in via extragiudiziale aderiamo a: ' . PCK_Policies::dot( esc_html( $t['adr'] ) )
 			: ' Resta ferma la possibilità di rivolgerti a un organismo di risoluzione alternativa delle controversie (ADR) riconosciuto.';
 		$sec['sales-claims'] = array( 'Assistenza e reclami', '<p>Per assistenza o reclami scrivi a ' . $email . '. Ti risponderemo il prima possibile.' . $adr . '</p>' );
 

@@ -29,6 +29,17 @@ class PCK_Policies {
 		return '' !== $value ? esc_html( $value ) : '<mark>[[DA COMPLETARE: ' . esc_html( $label ) . ']]</mark>';
 	}
 
+	/** Chiude la frase con un punto, solo se il testo (senza tag HTML) non finisce già con un punto: evita "S.r.l.s..". */
+	public static function dot( $html ) {
+		$html = (string) $html;
+		return '.' === substr( wp_strip_all_tags( $html ), -1 ) ? $html : $html . '.';
+	}
+
+	/** Indirizzo senza un "Sede", "Sede legale" o "Sede operativa" iniziale, che chi compila il campo a volte ripete. */
+	public static function address( $value ) {
+		return preg_replace( '/^\s*sede(?:\s+(?:legale|operativa)(?:\s+e\s+(?:legale|operativa))?)?\b\s*[:\-–—]?\s*/iu', '', (string) $value );
+	}
+
 	public static function link( $url, $text ) {
 		return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . esc_html( $text ) . '</a>';
 	}
@@ -185,7 +196,7 @@ class PCK_Policies {
 		// 1. Titolare
 		$h[] = '<h2>1. Titolare del trattamento</h2><p>';
 		$h[] = '<strong>' . self::owner_name( $s ) . '</strong><br>';
-		$h[] = 'Sede: ' . self::v( $o['address'], 'indirizzo della sede' ) . '<br>';
+		$h[] = 'Sede legale: ' . self::v( self::address( $o['address'] ), 'indirizzo della sede' ) . '<br>';
 		$h[] = ( $school ? 'C.F.: ' : 'P.IVA / C.F.: ' ) . self::v( $o['vat'], 'P.IVA o codice fiscale' ) . '<br>';
 		$h[] = 'Email: ' . ( $o['email'] ? '<a href="mailto:' . esc_attr( $o['email'] ) . '">' . self::e( $o['email'] ) . '</a>' : self::v( '', 'email' ) );
 		if ( $o['pec'] ) {
@@ -196,7 +207,7 @@ class PCK_Policies {
 		}
 		$h[] = '</p>';
 		if ( $o['dpo'] ) {
-			$h[] = '<p>Responsabile della protezione dei dati (DPO): ' . self::e( $o['dpo'] ) . '.</p>';
+			$h[] = '<p>Responsabile della protezione dei dati (DPO): ' . self::dot( self::e( $o['dpo'] ) ) . '</p>';
 		} elseif ( $school ) {
 			$h[] = '<p>Responsabile della protezione dei dati (DPO): ' . self::v( '', 'nome e contatti del DPO' ) . '.</p>';
 		} else {
@@ -247,7 +258,7 @@ class PCK_Policies {
 				continue;
 			}
 			$seen[ $key ] = 1;
-			$h[]          = '<li><strong>' . self::e( $svc['provider'] ) . '</strong>' . ( $svc['country'] ? ' (' . self::e( $svc['country'] ) . ')' : '' ) . ': ' . self::e( $svc['privacy'] ) . '.'
+			$h[]          = '<li><strong>' . self::e( $svc['provider'] ) . '</strong>' . ( $svc['country'] ? ' (' . self::e( $svc['country'] ) . ')' : '' ) . ': ' . self::dot( self::e( $svc['privacy'] ) )
 				. ( $svc['policy_url'] ? ' ' . self::link( $svc['policy_url'], 'Informativa del fornitore' ) : '' ) . '</li>';
 		}
 		foreach ( array_filter( array_map( 'trim', explode( "\n", (string) $s['extra'] ) ) ) as $line ) {
@@ -341,7 +352,7 @@ class PCK_Policies {
 			}
 		}
 		if ( $ext ) {
-			$h[] = '<h3>Risorse caricate da altri siti</h3><p>Il sito carica alcune risorse da ' . self::e( implode( ', ', $ext ) ) . '. Non installano cookie, ma ricevono l\'indirizzo IP del tuo dispositivo per consegnare i file.</p>';
+			$h[] = '<h3>Risorse caricate da altri siti</h3><p>Il sito carica alcune risorse da ' . self::dot( self::e( implode( ', ', $ext ) ) ) . ' Non installano cookie, ma ricevono l\'indirizzo IP del tuo dispositivo per consegnare i file.</p>';
 		}
 
 		if ( $consent ) {
@@ -369,7 +380,7 @@ class PCK_Policies {
 			. '<li>' . self::link( 'https://support.microsoft.com/it-it/microsoft-edge/eliminare-i-cookie-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09', 'Microsoft Edge' ) . '</li></ul>'
 			. '<p>Se blocchi tutti i cookie, alcune funzioni del sito potrebbero non funzionare.</p>';
 
-		$h[] = '<h2>5. Titolare e contatti</h2><p>Il titolare del trattamento è <strong>' . self::owner_name( $s ) . '</strong>. Per qualsiasi domanda scrivi a ' . ( $s['owner']['email'] ? '<a href="mailto:' . esc_attr( $s['owner']['email'] ) . '">' . self::e( $s['owner']['email'] ) . '</a>' : self::v( '', 'email' ) ) . '.</p>';
+		$h[] = '<h2>5. Titolare e contatti</h2><p>Il titolare del trattamento è ' . self::dot( '<strong>' . self::owner_name( $s ) . '</strong>' ) . ' Per qualsiasi domanda scrivi a ' . ( $s['owner']['email'] ? '<a href="mailto:' . esc_attr( $s['owner']['email'] ) . '">' . self::e( $s['owner']['email'] ) . '</a>' : self::v( '', 'email' ) ) . '.</p>';
 		$h[] = '</div>';
 
 		return apply_filters( 'pck_cookie_html', implode( "\n", $h ), $s );
