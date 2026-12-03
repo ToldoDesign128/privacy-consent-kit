@@ -1,0 +1,21 @@
+.pck-wrap .pck-detect{margin:16px 0}
+.pck-services{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;margin-bottom:8px}
+.pck-service{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:10px 12px;cursor:pointer}
+.pck-service.is-suggested{border-color:#2271b1;box-shadow:0 0 0 1px #2271b1}
+.pck-service .pck-name{font-weight:600;flex:1 1 160px}
+.pck-service .pck-badge{white-space:nowrap}
+.pck-service small{flex-basis:100%;color:#646970}
+.pck-badge{font-size:11px;line-height:1;padding:4px 6px;border-radius:10px;background:#f0f0f1;color:#3c434a}
+.pck-badge.pck-necessary{background:#edfaef;color:#1e4620}
+.pck-badge.pck-functional{background:#eef4fb;color:#0a4b78}
+.pck-badge.pck-analytics{background:#fcf9e8;color:#614c00}
+.pck-badge.pck-marketing{background:#fcf0f1;color:#8a2424}
+.pck-badge.pck-found{background:#2271b1;color:#fff}
+.pck-status{max-width:900px;margin-bottom:12px}
+.pck-status td:first-child{width:260px;font-weight:600}
+.pck-scan{background:#fff;border:1px solid #dcdcde;border-radius:6px;padding:4px 16px 12px;max-width:900px}
+.pck-scan .notice.inline{margin:8px 0}
+.pck-apply h3{margin:16px 0 6px}
+.pck-apply ul{margin:0 0 12px}
+.pck-apply li label{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pck-all{margin-top:28px}

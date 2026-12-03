@@ -1,0 +1,27 @@
+# Crea una release con lo zip installabile a ogni tag v* (es. v0.3.1).
+# Prima del tag, aggiorna "Version" e PCK_VERSION in privacy-consent-kit.php.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controlla che la versione del plugin coincida con il tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          grep -q "Version:           $TAG" privacy-consent-kit.php || { echo "La Version nel plugin non è $TAG"; exit 1; }
+          grep -q "'PCK_VERSION', '$TAG'" privacy-consent-kit.php || { echo "PCK_VERSION non è $TAG"; exit 1; }
+      - name: Crea lo zip
+        run: |
+          mkdir -p build/privacy-consent-kit
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'build' --exclude 'CLAUDE.md' --exclude '.gitignore' --exclude '.wp-env.json' ./ build/privacy-consent-kit/
+          cd build && zip -qr ../privacy-consent-kit.zip privacy-consent-kit
+      - name: Pubblica la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" privacy-consent-kit.zip --title "$GITHUB_REF_NAME" --generate-notes
