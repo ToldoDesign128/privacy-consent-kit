@@ -37,7 +37,9 @@ Plugin WordPress che genera privacy policy, cookie policy, note legali / condizi
 - **Chiedimi conferma prima di ogni push, tag o release.** Non riscrivere la storia di git (`push --force`, `reset --hard` su commit già pushati).
 
 ## Controlli prima di ogni commit
-- Sintassi di tutti i file PHP: `for f in *.php includes/*.php; do php -l "$f"; done`
+- Sintassi di tutti i file PHP, con due versioni (Git Bash):
+  - PHP 8.2 (`php` nel PATH): `for f in *.php includes/*.php; do php -l "$f"; done`
+  - PHP 7.4, la minima supportata: `for f in *.php includes/*.php; do "$LOCALAPPDATA/Programs/php74/php.exe" -l "$f"; done`. Serve perché `php -l` con PHP 8 non segnala la sintassi che esiste solo da PHP 8 (`match`, `?->`, argomenti con nome, union types). La 7.4 non è nel PATH apposta, così `php` resta la 8.2; se manca, estrai `php-7.4.33-nts-Win32-vc15-x64.zip` da https://windows.php.net/downloads/releases/archives/ in quella cartella.
 - Se Docker è disponibile, prova il plugin su WordPress con `npx @wordpress/env start` (configurazione in `.wp-env.json`, sito su http://localhost:8888, utente `admin` / `password`). Da verificare a seconda di cosa cambi:
   - **banner:** prima del consenso gli script dei servizi spuntati sono `type="text/plain"`; "Rifiuta" li lascia bloccati; "Accetta" li esegue; il JSON-LD non viene toccato;
   - **scansione:** "Scansiona il sito" trova i servizi di una pagina di prova; "Aggiorna servizi e policy" aggiorna data e versione del consenso;
