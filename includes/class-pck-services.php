@@ -217,7 +217,8 @@ class PCK_Services {
 				'cookies'    => array( array( '_ga', '2 anni', '1' ), array( '_ga_*', '2 anni', '1' ) ),
 				'purge'      => array( '_ga', '_ga_*', '_gid' ),
 				'purposes'   => array( 'statistiche' ),
-				'block'      => array( 'gtag/js?id=G-', "gtag('config', 'G-", 'google-analytics.com/analytics.js' ),
+				// GT- = Google tag ID, usato spesso da Google Site Kit (script id="google_gtagjs-js").
+				'block'      => array( 'gtag/js?id=G-', "gtag('config', 'G-", 'gtag/js?id=GT-', "gtag('config', 'GT-", 'google-analytics.com/analytics.js' ),
 			),
 			'hotjar'       => array(
 				'label'      => 'Hotjar',

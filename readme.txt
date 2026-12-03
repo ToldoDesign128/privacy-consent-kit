@@ -1,7 +1,7 @@
 === Privacy Consent Kit ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GPLv2 or later
 
 Genera privacy policy, cookie policy e banner dei cookie dai servizi realmente usati dal sito.
@@ -46,6 +46,9 @@ Da release GitHub del repository indicato in "Update URI". Ogni tag v* crea la r
 (.github/workflows/release.yml). Repository privato: define( 'PCK_GITHUB_TOKEN', '…' ) in wp-config.php.
 
 == Changelog ==
+= 0.3.2 =
+Google Analytics: blocca fino al consenso anche il Google tag con ID GT- (gtag/js?id=GT-… e gtag("config", "GT-…")),
+come quello caricato da Google Site Kit. La scansione segnala Google Analytics quando Site Kit è attivo con il modulo Analytics.
 = 0.3.1 =
 Correzioni: niente doppio punto quando un valore finisce già con un punto (es. "S.r.l.s."); i commenti risultano attivi
 solo se un tipo di contenuto pubblico li supporta e il tema non li chiude con comments_open; "Sede legale:" nelle policy

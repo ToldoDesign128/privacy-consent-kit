@@ -104,6 +104,11 @@ class PCK_Scanner {
 				$add( $id, 'plugin attivo' );
 			}
 		}
+		// Google Site Kit carica gtag.js solo con il modulo Analytics attivo: il plugin da solo non basta.
+		if ( in_array( 'google-site-kit/google-site-kit.php', $active, true )
+			&& in_array( 'analytics-4', (array) get_option( 'googlesitekit_active_modules', array() ), true ) ) {
+			$add( 'ga4', 'Site Kit con Analytics' );
+		}
 		if ( self::comments_enabled() ) {
 			$add( 'comments', 'commenti aperti' );
 		}
