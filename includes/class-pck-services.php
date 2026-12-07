@@ -30,10 +30,16 @@ class PCK_Services {
 		'external'  => 'Risorse esterne',
 	);
 
+	/**
+	 * Catalogo dei servizi, filtrabile con pck_services.
+	 * La cache contiene solo il catalogo di base: il filtro si applica a ogni chiamata,
+	 * così valgono anche i servizi aggiunti da un tema o da un plugin che registra il
+	 * filtro dopo la prima chiamata (prima della 0.3.3 il filtro valeva solo la prima volta).
+	 */
 	public static function all() {
 		static $services = null;
 		if ( null !== $services ) {
-			return $services;
+			return apply_filters( 'pck_services', $services );
 		}
 		$services = array(
 
