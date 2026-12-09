@@ -1,7 +1,7 @@
 === Privacy Consent Kit ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPLv2 or later
 
 Genera privacy policy, cookie policy e banner dei cookie dai servizi realmente usati dal sito.
@@ -56,6 +56,9 @@ Da release GitHub del repository indicato in "Update URI". Ogni tag v* crea la r
 (.github/workflows/release.yml). Repository privato: define( 'PCK_GITHUB_TOKEN', '…' ) in wp-config.php.
 
 == Changelog ==
+= 0.4.1 =
+Correzione: "Controlla di nuovo" (Bacheca → Aggiornamenti) svuota la cache della release GitHub prima del controllo
+di WordPress, quindi una nuova versione compare al primo clic e non dopo 6 ore o un secondo clic.
 = 0.4.0 =
 Versione inglese di privacy policy, cookie policy, note legali, condizioni di vendita e banner, scelta dalla lingua
 della pagina (WPML, Polylang o lingua di WordPress) o dall'attributo lang degli shortcode. Link alle policy nella lingua

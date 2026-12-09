@@ -17,7 +17,9 @@ class PCK_Updater {
 		add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 3 );
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 10, 3 );
 		add_filter( 'http_request_args', array( __CLASS__, 'auth' ), 10, 2 );
-		add_action( 'load-update-core.php', array( __CLASS__, 'flush_on_force_check' ) );
+		// Priorità 1: la cache va svuotata prima di wp_update_plugins(), agganciato allo stesso hook con
+		// priorità 10. Prima della 0.4.1 girava dopo, e il primo "Controlla di nuovo" leggeva la release in cache.
+		add_action( 'load-update-core.php', array( __CLASS__, 'flush_on_force_check' ), 1 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'flush' ) );
 	}
 
