@@ -1,7 +1,7 @@
 === Privacy Consent Kit ===
 Requires at least: 6.2
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.4.0
 License: GPLv2 or later
 
 Genera privacy policy, cookie policy e banner dei cookie dai servizi realmente usati dal sito.
@@ -14,6 +14,16 @@ Genera privacy policy, cookie policy e banner dei cookie dai servizi realmente u
 
 == Shortcode ==
 [pck_privacy_policy]  [pck_cookie_policy]  [pck_terms]  [pck_cookie_preferences testo="Preferenze cookie"]  [pck_consent_id]
+Tutti accettano lang="it" o lang="en", che ha la precedenza sulla lingua della pagina.
+
+== Lingue ==
+Policy, termini e banner escono in inglese nelle pagine in inglese e in italiano in tutte le altre.
+La lingua viene da WPML o Polylang; senza plugin multilingua, dalla lingua di WordPress.
+Nelle traduzioni delle pagine (es. /en/privacy-policy/) basta lo stesso shortcode: i link puntano alle pagine
+nella stessa lingua. Titolo e testo del banner in inglese si personalizzano nella scheda Banner.
+Restano come sono scritti i dati inseriti a mano nel pannello (indirizzo, destinatari aggiuntivi, consegna, pagamenti…).
+Le traduzioni stanno in includes/lang/en.php (testo italiano => testo inglese) e, per i servizi, nella chiave 'en'
+del catalogo; i servizi aggiunti con pck_services possono avere la stessa chiave.
 
 == Come funziona il banner ==
 Compare solo se almeno un servizio spuntato richiede consenso (statistiche, marketing, contenuti incorporati).
@@ -46,6 +56,10 @@ Da release GitHub del repository indicato in "Update URI". Ogni tag v* crea la r
 (.github/workflows/release.yml). Repository privato: define( 'PCK_GITHUB_TOKEN', '…' ) in wp-config.php.
 
 == Changelog ==
+= 0.4.0 =
+Versione inglese di privacy policy, cookie policy, note legali, condizioni di vendita e banner, scelta dalla lingua
+della pagina (WPML, Polylang o lingua di WordPress) o dall'attributo lang degli shortcode. Link alle policy nella lingua
+della pagina. Titolo e testo del banner in inglese nelle impostazioni. Il testo italiano non cambia.
 = 0.3.3 =
 Correzione: il filtro pck_services vale a ogni chiamata e non solo alla prima. I servizi aggiunti da un tema
 o da un altro plugin restano nel catalogo, si possono spuntare e compaiono nelle policy.

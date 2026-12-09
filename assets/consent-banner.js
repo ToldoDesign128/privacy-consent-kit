@@ -12,7 +12,8 @@
     accept: 'Accetta tutti', reject: 'Rifiuta', customize: 'Personalizza',
     save: 'Salva preferenze', close: 'Chiudi senza accettare',
     policy: 'Cookie policy', privacy: 'Privacy policy',
-    prefsTitle: 'Preferenze cookie', always: 'Sempre attivi', reopen: 'Preferenze cookie'
+    prefsTitle: 'Preferenze cookie', always: 'Sempre attivi', reopen: 'Preferenze cookie',
+    blocked: 'Contenuto bloccato: richiede il consenso ai cookie "%s".', enable: 'Abilita'
   }, C.texts || {});
 
   // ---- Google Consent Mode v2: default negato, prima di qualsiasi tag Google
@@ -84,7 +85,7 @@
       if (granted[cat] || (f.previousElementSibling && f.previousElementSibling.classList.contains('pc-ph'))) return;
       var ph = d.createElement('div');
       ph.className = 'pc-ph';
-      ph.innerHTML = '<p>Contenuto bloccato: richiede il consenso ai cookie "' + label(cat) + '".</p><button type="button">Abilita</button>';
+      ph.innerHTML = '<p>' + T.blocked.replace('%s', function () { return label(cat); }) + '</p><button type="button">' + T.enable + '</button>';
       ph.querySelector('button').onclick = function () { var g = current(); g[cat] = true; save(g, 'placeholder'); };
       f.style.display = 'none';
       f.parentNode.insertBefore(ph, f);

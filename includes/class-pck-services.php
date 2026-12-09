@@ -7,6 +7,10 @@
  * cookies:  [ nome, durata, '1' prima parte / '3' terza parte ]
  * block:    sottostringhe cercate in src/testo degli <script> e nel src degli <iframe> per il blocco preventivo.
  *           Usate solo per categorie diverse da "necessary".
+ * en:       testi per le pagine in inglese (label, purpose, privacy, eventualmente policy_url e cookies),
+ *           che sostituiscono quelli italiani. Paese e durate dei cookie si traducono da soli con il
+ *           dizionario (includes/lang/en.php); in 'en' servono solo se il dizionario non li conosce.
+ *           Vale anche per i servizi aggiunti con il filtro pck_services.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -59,6 +63,10 @@ class PCK_Services {
 				),
 				'purposes'   => array(),
 				'locked'     => true,
+				'en'         => array(
+					'label'   => 'WordPress (always active)',
+					'purpose' => 'Access to the administration area. Set only for people who log in to the dashboard, not for visitors.',
+				),
 			),
 			'comments'     => array(
 				'label'      => 'Commenti di WordPress',
@@ -71,6 +79,10 @@ class PCK_Services {
 				'cookies'    => array( array( 'comment_author_*', '1 anno', '1' ) ),
 				'purposes'   => array( 'commenti' ),
 				'privacy'    => '',
+				'en'         => array(
+					'label'   => 'WordPress comments',
+					'purpose' => 'Remember the name and email of people who comment, only if they choose so.',
+				),
 			),
 			'akismet'      => array(
 				'label'      => 'Akismet (antispam commenti)',
@@ -83,6 +95,10 @@ class PCK_Services {
 				'privacy'    => 'filtro antispam dei commenti e dei moduli',
 				'purposes'   => array( 'sicurezza' ),
 				'cookies'    => array(),
+				'en'         => array(
+					'label'   => 'Akismet (comment anti-spam)',
+					'privacy' => 'anti-spam filtering of comments and forms',
+				),
 			),
 			'cloudflare'   => array(
 				'label'      => 'Cloudflare (CDN / protezione del sito)',
@@ -96,6 +112,11 @@ class PCK_Services {
 				'purpose'    => 'Distinguono il traffico legittimo dai bot.',
 				'cookies'    => array( array( '__cf_bm', '30 minuti', '3' ), array( 'cf_clearance', '1 anno', '3' ) ),
 				'purposes'   => array( 'sicurezza' ),
+				'en'         => array(
+					'label'   => 'Cloudflare (CDN / site protection)',
+					'privacy' => 'delivery of the website and protection against attacks',
+					'purpose' => 'Tell legitimate traffic apart from bots.',
+				),
 			),
 
 			// ---- Moduli e newsletter
@@ -108,6 +129,9 @@ class PCK_Services {
 				'policy_url' => '',
 				'purposes'   => array( 'contatti' ),
 				'cookies'    => array(),
+				'en'         => array(
+					'label' => 'Contact Form 7 (contact form)',
+				),
 			),
 			'turnstile'    => array(
 				'label'      => 'Cloudflare Turnstile (antispam moduli)',
@@ -121,6 +145,12 @@ class PCK_Services {
 				'purpose'    => 'Protegge i moduli da spam e bot. Non installa cookie di profilazione.',
 				'cookies'    => array( array( 'Turnstile (nessun cookie di profilazione)', 'il tempo della verifica', '3' ) ),
 				'purposes'   => array( 'sicurezza' ),
+				'en'         => array(
+					'label'   => 'Cloudflare Turnstile (form anti-spam)',
+					'privacy' => 'anti-spam check of forms (tells people apart from bots by analysing technical browser data and the IP address)',
+					'purpose' => 'Protects forms from spam and bots. Does not set profiling cookies.',
+					'cookies' => array( array( 'Turnstile (no profiling cookies)', 'the duration of the check', '3' ) ),
+				),
 			),
 			'recaptcha'    => array(
 				'label'      => 'Google reCAPTCHA',
@@ -134,6 +164,11 @@ class PCK_Services {
 				'purpose'    => 'Protegge i moduli da spam e bot.',
 				'cookies'    => array( array( '_GRECAPTCHA', '6 mesi', '3' ) ),
 				'purposes'   => array( 'sicurezza' ),
+				'en'         => array(
+					'label'   => 'Google reCAPTCHA',
+					'privacy' => 'anti-spam check of forms',
+					'purpose' => 'Protects forms from spam and bots.',
+				),
 			),
 			'brevo'        => array(
 				'label'      => 'Brevo (newsletter)',
@@ -145,6 +180,11 @@ class PCK_Services {
 				'privacy'    => 'invio della newsletter',
 				'purposes'   => array( 'newsletter' ),
 				'cookies'    => array(),
+				'en'         => array(
+					'label'      => 'Brevo (newsletter)',
+					'privacy'    => 'sending the newsletter',
+					'policy_url' => 'https://www.brevo.com/legal/privacypolicy/',
+				),
 			),
 			'mailchimp'    => array(
 				'label'      => 'Mailchimp (newsletter)',
@@ -157,6 +197,10 @@ class PCK_Services {
 				'privacy'    => 'invio della newsletter',
 				'purposes'   => array( 'newsletter' ),
 				'cookies'    => array(),
+				'en'         => array(
+					'label'   => 'Mailchimp (newsletter)',
+					'privacy' => 'sending the newsletter',
+				),
 			),
 
 			// ---- E-commerce e lingue
@@ -173,6 +217,10 @@ class PCK_Services {
 					array( 'wp_woocommerce_session_*', '2 giorni', '1' ),
 				),
 				'purposes'   => array( 'ordini' ),
+				'en'         => array(
+					'label'   => 'WooCommerce (online shop)',
+					'purpose' => 'Manage the cart and the checkout session.',
+				),
 			),
 			'wpml'         => array(
 				'label'      => 'WPML (sito multilingua)',
@@ -184,6 +232,10 @@ class PCK_Services {
 				'purpose'    => 'Ricorda la lingua scelta.',
 				'cookies'    => array( array( 'wp-wpml_current_language', '1 giorno', '1' ) ),
 				'purposes'   => array(),
+				'en'         => array(
+					'label'   => 'WPML (multilingual site)',
+					'purpose' => 'Remembers the chosen language.',
+				),
 			),
 			'polylang'     => array(
 				'label'      => 'Polylang (sito multilingua)',
@@ -195,6 +247,10 @@ class PCK_Services {
 				'purpose'    => 'Ricorda la lingua scelta.',
 				'cookies'    => array( array( 'pll_language', '1 anno', '1' ) ),
 				'purposes'   => array(),
+				'en'         => array(
+					'label'   => 'Polylang (multilingual site)',
+					'purpose' => 'Remembers the chosen language.',
+				),
 			),
 
 			// ---- Statistiche
@@ -209,6 +265,10 @@ class PCK_Services {
 				'privacy'    => 'gestione dei tag del sito (non installa cookie; i tag che carica rispettano le scelte del banner tramite Google Consent Mode)',
 				'purposes'   => array(),
 				'cookies'    => array(),
+				'en'         => array(
+					'label'   => 'Google Tag Manager',
+					'privacy' => 'management of the website tags (does not set cookies; the tags it loads respect the choices made in the banner through Google Consent Mode)',
+				),
 			),
 			'ga4'          => array(
 				'label'      => 'Google Analytics 4',
@@ -225,6 +285,11 @@ class PCK_Services {
 				'purposes'   => array( 'statistiche' ),
 				// GT- = Google tag ID, usato spesso da Google Site Kit (script id="google_gtagjs-js").
 				'block'      => array( 'gtag/js?id=G-', "gtag('config', 'G-", 'gtag/js?id=GT-', "gtag('config', 'GT-", 'google-analytics.com/analytics.js' ),
+				'en'         => array(
+					'label'   => 'Google Analytics 4',
+					'privacy' => 'visit statistics',
+					'purpose' => 'Visit statistics (pages viewed, source, device).',
+				),
 			),
 			'hotjar'       => array(
 				'label'      => 'Hotjar',
@@ -239,6 +304,11 @@ class PCK_Services {
 				'purge'      => array( '_hj*' ),
 				'purposes'   => array( 'statistiche' ),
 				'block'      => array( 'static.hotjar.com', '_hjSettings' ),
+				'en'         => array(
+					'label'   => 'Hotjar',
+					'privacy' => 'analysis of browsing behaviour (heatmaps and anonymous recordings)',
+					'purpose' => 'Heatmaps and browsing analysis.',
+				),
 			),
 			'clarity'      => array(
 				'label'      => 'Microsoft Clarity',
@@ -254,6 +324,12 @@ class PCK_Services {
 				'purge'      => array( '_clck', '_clsk' ),
 				'purposes'   => array( 'statistiche' ),
 				'block'      => array( 'clarity.ms/tag' ),
+				'en'         => array(
+					'label'      => 'Microsoft Clarity',
+					'privacy'    => 'analysis of browsing behaviour',
+					'purpose'    => 'Heatmaps and browsing analysis.',
+					'policy_url' => 'https://www.microsoft.com/en-gb/privacy/privacystatement',
+				),
 			),
 
 			// ---- Marketing
@@ -271,6 +347,11 @@ class PCK_Services {
 				'purge'      => array( '_gcl_*' ),
 				'purposes'   => array( 'marketing' ),
 				'block'      => array( 'gtag/js?id=AW-', "gtag('config', 'AW-", 'googleadservices.com' ),
+				'en'         => array(
+					'label'   => 'Google Ads (conversions and remarketing)',
+					'privacy' => 'measurement of advertising campaigns and remarketing',
+					'purpose' => 'Measure campaign conversions and enable remarketing.',
+				),
 			),
 			'meta_pixel'   => array(
 				'label'      => 'Meta Pixel (Facebook / Instagram)',
@@ -286,6 +367,11 @@ class PCK_Services {
 				'purge'      => array( '_fbp', '_fbc' ),
 				'purposes'   => array( 'marketing' ),
 				'block'      => array( 'connect.facebook.net', 'fbq(' ),
+				'en'         => array(
+					'label'   => 'Meta Pixel (Facebook / Instagram)',
+					'privacy' => 'measurement of advertising campaigns and remarketing on Facebook and Instagram',
+					'purpose' => 'Measure campaigns and show ads on Facebook and Instagram.',
+				),
 			),
 			'linkedin'     => array(
 				'label'      => 'LinkedIn Insight Tag',
@@ -300,6 +386,11 @@ class PCK_Services {
 				'cookies'    => array( array( 'li_*, bcookie, lidc (linkedin.com)', 'variabile, vedi informativa del fornitore', '3' ) ),
 				'purposes'   => array( 'marketing' ),
 				'block'      => array( 'snap.licdn.com', '_linkedin_partner_id' ),
+				'en'         => array(
+					'label'   => 'LinkedIn Insight Tag',
+					'privacy' => 'measurement of advertising campaigns on LinkedIn',
+					'purpose' => 'Measure advertising campaigns on LinkedIn.',
+				),
 			),
 			'tiktok'       => array(
 				'label'      => 'TikTok Pixel',
@@ -315,6 +406,12 @@ class PCK_Services {
 				'purge'      => array( '_ttp' ),
 				'purposes'   => array( 'marketing' ),
 				'block'      => array( 'analytics.tiktok.com', 'ttq.load' ),
+				'en'         => array(
+					'label'      => 'TikTok Pixel',
+					'privacy'    => 'measurement of advertising campaigns on TikTok',
+					'purpose'    => 'Measure advertising campaigns on TikTok.',
+					'policy_url' => 'https://www.tiktok.com/legal/page/eea/privacy-policy/en',
+				),
 			),
 
 			// ---- Contenuti incorporati
@@ -331,6 +428,11 @@ class PCK_Services {
 				'cookies'    => array( array( 'VISITOR_INFO1_LIVE', '6 mesi', '3' ), array( 'YSC', 'sessione', '3' ) ),
 				'purposes'   => array( 'contenuti' ),
 				'block'      => array( 'youtube.com/embed', 'youtube-nocookie.com/embed', 'youtube.com/iframe_api' ),
+				'en'         => array(
+					'label'   => 'Embedded YouTube videos',
+					'privacy' => 'playback of embedded videos',
+					'purpose' => 'Play embedded videos.',
+				),
 			),
 			'vimeo'        => array(
 				'label'      => 'Video Vimeo incorporati',
@@ -345,6 +447,11 @@ class PCK_Services {
 				'cookies'    => array( array( 'vuid', '2 anni', '3' ) ),
 				'purposes'   => array( 'contenuti' ),
 				'block'      => array( 'player.vimeo.com' ),
+				'en'         => array(
+					'label'   => 'Embedded Vimeo videos',
+					'privacy' => 'playback of embedded videos',
+					'purpose' => 'Play embedded videos.',
+				),
 			),
 			'google_maps'  => array(
 				'label'      => 'Google Maps incorporate',
@@ -359,6 +466,11 @@ class PCK_Services {
 				'cookies'    => array( array( 'NID', '6 mesi', '3' ) ),
 				'purposes'   => array( 'contenuti' ),
 				'block'      => array( 'google.com/maps/embed', 'maps.google.', 'maps.googleapis.com/maps/api/js' ),
+				'en'         => array(
+					'label'   => 'Embedded Google Maps',
+					'privacy' => 'display of embedded maps',
+					'purpose' => 'Show embedded maps.',
+				),
 			),
 
 			// ---- Risorse esterne
@@ -374,6 +486,10 @@ class PCK_Services {
 				'purposes'   => array(),
 				'cookies'    => array(),
 				'note'       => 'Meglio ospitare i font in locale: Google riceve l\'IP di ogni visitatore.',
+				'en'         => array(
+					'label'   => 'Google Fonts loaded from Google',
+					'privacy' => 'website fonts (no cookies, but Google receives the IP address)',
+				),
 			),
 			'cdn'          => array(
 				'label'      => 'Librerie da CDN pubbliche (jsDelivr, unpkg, cdnjs)',
@@ -386,6 +502,10 @@ class PCK_Services {
 				'privacy'    => 'distribuzione di librerie grafiche del sito (non installano cookie, ma ricevono l\'indirizzo IP)',
 				'purposes'   => array(),
 				'cookies'    => array(),
+				'en'         => array(
+					'label'   => 'Libraries from public CDNs (jsDelivr, unpkg, cdnjs)',
+					'privacy' => 'delivery of graphic libraries used by the website (no cookies, but they receive the IP address)',
+				),
 			),
 		);
 		return apply_filters( 'pck_services', $services );
@@ -407,6 +527,29 @@ class PCK_Services {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Servizi con i testi nella lingua della pagina: in inglese applica le varianti 'en' e traduce
+	 * paese e durate dei cookie. In italiano li restituisce invariati.
+	 */
+	public static function localize( $services ) {
+		if ( ! PCK_I18n::is_en() ) {
+			return $services;
+		}
+		foreach ( $services as $id => $svc ) {
+			$en = isset( $svc['en'] ) && is_array( $svc['en'] ) ? $svc['en'] : array();
+			if ( ! isset( $en['country'] ) && ! empty( $svc['country'] ) ) {
+				$svc['country'] = PCK_I18n::t( $svc['country'] );
+			}
+			if ( ! isset( $en['cookies'] ) && ! empty( $svc['cookies'] ) ) {
+				foreach ( $svc['cookies'] as $i => $cookie ) {
+					$svc['cookies'][ $i ][1] = PCK_I18n::duration( $cookie[1] );
+				}
+			}
+			$services[ $id ] = array_merge( $svc, $en );
+		}
+		return $services;
 	}
 
 	/** Categorie effettivamente usate, nell'ordine standard. */

@@ -297,6 +297,8 @@ class PCK_Admin {
 		echo '<tr><th scope="row">Pulsante flottante</th><td><label><input type="checkbox" name="banner[reopen]" value="1"' . checked( $b['reopen'], 1, false ) . '> Mostra il pulsante "Preferenze cookie" in basso a sinistra dopo la scelta</label><p class="description">Se lo togli, metti nel footer lo shortcode <code>[pck_cookie_preferences]</code>: l\'utente deve sempre poter cambiare idea.</p></td></tr>';
 		self::field( 'banner[title]', $b['title'], 'Titolo', 'Vuoto = "Questo sito usa i cookie".' );
 		echo '<tr><th scope="row"><label for="pck-text">Testo</label></th><td><textarea id="pck-text" name="banner[text]" rows="3" class="large-text">' . esc_textarea( $b['text'] ) . '</textarea><p class="description">Vuoto = testo standard. Se lo cambi, ricorda di dire che con la X si continua senza accettare.</p></td></tr>';
+		self::field( 'banner[title_en]', $b['title_en'], 'Titolo in inglese', 'Per le pagine in inglese (WPML o Polylang). Vuoto = "This website uses cookies".' );
+		echo '<tr><th scope="row"><label for="pck-text-en">Testo in inglese</label></th><td><textarea id="pck-text-en" name="banner[text_en]" rows="3" class="large-text">' . esc_textarea( $b['text_en'] ) . '</textarea><p class="description">Vuoto = testo inglese standard. Se lo cambi, ricorda di dire che con la X si continua senza accettare.</p></td></tr>';
 		echo '</table>';
 		submit_button( 'Salva banner' );
 		echo '</form>';

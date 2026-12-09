@@ -32,10 +32,12 @@ class PCK_Settings {
 			'retention'      => 24,
 			'extra'          => '',
 			'banner'         => array(
-				'color'  => '#1a1a1a',
-				'reopen' => 1,
-				'title'  => '',
-				'text'   => '',
+				'color'    => '#1a1a1a',
+				'reopen'   => 1,
+				'title'    => '',
+				'text'     => '',
+				'title_en' => '',
+				'text_en'  => '',
 			),
 			'pages'          => array(
 				'privacy' => 0,
@@ -110,10 +112,12 @@ class PCK_Settings {
 		if ( isset( $post['banner'] ) ) {
 			$b             = (array) $post['banner'];
 			$new['banner'] = array(
-				'color'  => sanitize_hex_color( $b['color'] ?? '' ) ? sanitize_hex_color( $b['color'] ) : '#1a1a1a',
-				'reopen' => empty( $b['reopen'] ) ? 0 : 1,
-				'title'  => sanitize_text_field( $b['title'] ?? '' ),
-				'text'   => sanitize_textarea_field( $b['text'] ?? '' ),
+				'color'    => sanitize_hex_color( $b['color'] ?? '' ) ? sanitize_hex_color( $b['color'] ) : '#1a1a1a',
+				'reopen'   => empty( $b['reopen'] ) ? 0 : 1,
+				'title'    => sanitize_text_field( $b['title'] ?? '' ),
+				'text'     => sanitize_textarea_field( $b['text'] ?? '' ),
+				'title_en' => sanitize_text_field( $b['title_en'] ?? '' ),
+				'text_en'  => sanitize_textarea_field( $b['text_en'] ?? '' ),
 			);
 		}
 

@@ -11,6 +11,27 @@ defined( 'ABSPATH' ) || exit;
 
 class PCK_Banner {
 
+	/**
+	 * Testi predefiniti del banner: gli stessi di consent-banner.js, qui come chiavi del dizionario inglese.
+	 * Nelle pagine italiane non vengono passati (il banner usa i suoi); in quelle inglesi sì, tradotti.
+	 */
+	const TEXTS = array(
+		'title'      => 'Questo sito usa i cookie',
+		'text'       => 'Usiamo cookie tecnici necessari al funzionamento del sito e, solo con il tuo consenso, cookie di altre categorie. Chiudendo il banner con la X continui senza accettare.',
+		'accept'     => 'Accetta tutti',
+		'reject'     => 'Rifiuta',
+		'customize'  => 'Personalizza',
+		'save'       => 'Salva preferenze',
+		'close'      => 'Chiudi senza accettare',
+		'policy'     => 'Cookie policy',
+		'privacy'    => 'Privacy policy',
+		'prefsTitle' => 'Preferenze cookie',
+		'always'     => 'Sempre attivi',
+		'reopen'     => 'Preferenze cookie',
+		'blocked'    => 'Contenuto bloccato: richiede il consenso ai cookie "%s".',
+		'enable'     => 'Abilita',
+	);
+
 	public static function init() {
 		add_action( 'wp_head', array( __CLASS__, 'head' ), 1 );
 		add_action( 'template_redirect', array( __CLASS__, 'start_buffer' ), 0 );
@@ -30,7 +51,7 @@ class PCK_Banner {
 	/** Configurazione per consent-banner.js. */
 	public static function config() {
 		$s        = PCK_Settings::get();
-		$services = PCK_Services::enabled( $s );
+		$services = PCK_Services::localize( PCK_Services::enabled( $s ) );
 		$cats     = array();
 
 		foreach ( PCK_Services::used_categories( $services ) as $cat ) {
@@ -45,13 +66,13 @@ class PCK_Banner {
 				}
 				$purge = array_merge( $purge, (array) ( $svc['purge'] ?? array() ) );
 			}
-			$desc = PCK_Services::CATEGORIES[ $cat ]['description'];
+			$desc = PCK_I18n::t( PCK_Services::CATEGORIES[ $cat ]['description'] );
 			if ( $names ) {
-				$desc .= ' Servizi: ' . implode( ', ', array_unique( $names ) ) . '.';
+				$desc .= ' ' . sprintf( PCK_I18n::t( 'Servizi: %s.' ), implode( ', ', array_unique( $names ) ) );
 			}
 			$c = array(
 				'id'          => $cat,
-				'label'       => PCK_Services::CATEGORIES[ $cat ]['label'],
+				'label'       => PCK_I18n::t( PCK_Services::CATEGORIES[ $cat ]['label'] ),
 				'description' => $desc,
 			);
 			if ( 'necessary' === $cat ) {
@@ -76,10 +97,16 @@ class PCK_Banner {
 		if ( ! $s['banner']['reopen'] ) {
 			$config['reopenButton'] = false;
 		}
+		// Titolo e testo personalizzati nelle impostazioni, per lingua. In inglese gli altri testi sono quelli
+		// predefiniti tradotti, e senza titolo o testo inglese personalizzato valgono quelli predefiniti.
+		$en    = PCK_I18n::is_en();
 		$texts = array_filter( array(
-			'title' => $s['banner']['title'],
-			'text'  => $s['banner']['text'],
+			'title' => $en ? $s['banner']['title_en'] : $s['banner']['title'],
+			'text'  => $en ? $s['banner']['text_en'] : $s['banner']['text'],
 		) );
+		if ( $en ) {
+			$texts = array_merge( array_map( array( 'PCK_I18n', 't' ), self::TEXTS ), $texts );
+		}
 		if ( $texts ) {
 			$config['texts'] = $texts;
 		}
@@ -94,7 +121,7 @@ class PCK_Banner {
 		echo "<script data-pck-skip>window.PC_CONFIG = " . $json . ";</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<script data-pck-skip src="' . esc_url( PCK_URL . 'assets/consent-banner.js?ver=' . PCK_VERSION ) . '"></script>' . "\n"; // phpcs:ignore WordPress.WP.EnqueuedResources
 		// Mostra il codice del consenso dove c'è [pck_consent_id] (utile se l'utente chiede quale scelta è stata registrata).
-		echo "<script data-pck-skip>(function(){function f(){var s=window.PrivacyConsent&&PrivacyConsent.get();document.querySelectorAll('[data-pck-consent-id]').forEach(function(e){e.textContent=s?s.id:'nessuna scelta ancora';});}document.addEventListener('DOMContentLoaded',f);window.addEventListener('pc:consent',f);})();</script>\n";
+		echo "<script data-pck-skip>(function(){function f(){var s=window.PrivacyConsent&&PrivacyConsent.get();document.querySelectorAll('[data-pck-consent-id]').forEach(function(e){e.textContent=s?s.id:'" . esc_js( PCK_I18n::t( 'nessuna scelta ancora' ) ) . "';});}document.addEventListener('DOMContentLoaded',f);window.addEventListener('pc:consent',f);})();</script>\n";
 	}
 
 	public static function policy_css() {

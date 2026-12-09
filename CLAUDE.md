@@ -4,7 +4,9 @@ Plugin WordPress che genera privacy policy, cookie policy, note legali / condizi
 
 ## Struttura
 - `privacy-consent-kit.php`: intestazione del plugin (Version, Update URI), costanti, caricamento delle classi e hook di attivazione/disattivazione.
-- `includes/class-pck-services.php`: **catalogo dei servizi** (categoria, fornitore, paese, trasferimento, cookie con durata, finalità, pattern di blocco). È la parte che si aggiorna più spesso.
+- `includes/class-pck-i18n.php`: lingua dei testi generati (italiano o inglese) da WPML / Polylang / `determine_locale()` o dall'attributo `lang` degli shortcode; `t()`, date e durate in inglese.
+- `includes/lang/en.php`: dizionario **testo italiano => testo inglese** di policy, termini e banner.
+- `includes/class-pck-services.php`: **catalogo dei servizi** (categoria, fornitore, paese, trasferimento, cookie con durata, finalità, pattern di blocco, varianti inglesi in `en`). È la parte che si aggiorna più spesso.
 - `includes/class-pck-settings.php`: opzione `pck_settings`, valori predefiniti, salvataggio, data delle policy (`updated`, `terms_updated`) e `policy_version`. Quando cambiano i servizi soggetti a consenso, `policy_version` cambia e il banner viene ripresentato.
 - `includes/class-pck-policies.php`: shortcode `[pck_privacy_policy]`, `[pck_cookie_policy]`, `[pck_cookie_preferences]`, `[pck_consent_id]` e creazione delle pagine.
 - `includes/class-pck-terms.php`: `[pck_terms]`, con note legali o condizioni generali di vendita B2C.
@@ -24,9 +26,10 @@ Plugin WordPress che genera privacy policy, cookie policy, note legali / condizi
 5. **Testi:** italiano chiaro, frasi brevi, niente clausole generiche su servizi che il sito non usa.
 6. **Codice WordPress:** prefisso `pck_` / `PCK_`; escape di tutto l'output (`esc_html`, `esc_attr`, `esc_url`); sanitize di tutto l'input; nonce `pck_action` e `current_user_can( 'manage_options' )` su ogni azione del pannello. Compatibilità con PHP 7.4 e WordPress 6.2.
 7. **Niente dipendenze esterne** (Composer, npm) nel plugin distribuito.
+8. **Due lingue.** Ogni frase generata passa da `PCK_I18n::t()` (o `self::t()`) e ha la sua traduzione in `includes/lang/en.php`, con la frase italiana come chiave, identica carattere per carattere. Se cambi una frase italiana, cambia anche la chiave; se ne aggiungi una, aggiungi la traduzione. Le parti variabili vanno con `sprintf()` e `%s` / `%d`, non concatenate dentro la frase. Il testo italiano generato non deve cambiare per effetto del codice delle lingue.
 
 ## Aggiungere un servizio al catalogo
-1. Aggiungi la voce in `PCK_Services::all()`, con categoria, fornitore, paese, `transfer` (dpf / scc), `policy_url`, finalità, cookie con durata verificata, `purge` (i nomi da cancellare alla revoca) e `block` (pattern di blocco, solo se non è "necessary").
+1. Aggiungi la voce in `PCK_Services::all()`, con categoria, fornitore, paese, `transfer` (dpf / scc), `policy_url`, finalità, cookie con durata verificata, `purge` (i nomi da cancellare alla revoca) e `block` (pattern di blocco, solo se non è "necessary"). Aggiungi la chiave `en` con `label`, `purpose` e `privacy` in inglese (e `policy_url` se l'informativa ha una versione inglese diversa). Paese e durate si traducono con il dizionario: se usi un paese o una durata nuova che non segue lo schema "numero + unità", aggiungila a `includes/lang/en.php`.
 2. Se il servizio si riconosce in modo diverso dalle regole di blocco, aggiungi un segnale in `PCK_Scanner::signals()`; se è un plugin, aggiungilo alla mappa dei plugin in `PCK_Scanner::run()`.
 3. Se attiva una finalità nuova, aggiungi la riga in `PCK_Policies::purposes()`.
 
@@ -44,8 +47,9 @@ Plugin WordPress che genera privacy policy, cookie policy, note legali / condizi
   - **banner:** prima del consenso gli script dei servizi spuntati sono `type="text/plain"`; "Rifiuta" li lascia bloccati; "Accetta" li esegue; il JSON-LD non viene toccato;
   - **scansione:** "Scansiona il sito" trova i servizi di una pagina di prova; "Aggiorna servizi e policy" aggiorna data e versione del consenso;
   - **registro:** una scelta dal banner compare nella scheda Consensi e nel CSV;
-  - **policy:** le pagine si generano senza errori PHP (`wp-content/debug.log`).
+  - **policy:** le pagine si generano senza errori PHP (`wp-content/debug.log`);
+  - **lingue:** con `lang="en"` nessuna parola italiana nelle policy e nel banner, a parte il nome del Garante e i dati scritti a mano nel pannello; con `lang="it"` l'HTML è identico alla versione precedente.
 
 ## Prossimi passi in programma
 - Funzione "recedi dal contratto qui" integrata in WooCommerce (art. 54-bis del Codice del Consumo, dal 19/06/2026): modulo guidato, pulsante "Conferma recesso", ricevuta via email con data e ora.
-- Testi in inglese (WPML / Polylang): rimandati.
+- Altre lingue oltre a italiano e inglese: oggi ricadono sull'italiano.
